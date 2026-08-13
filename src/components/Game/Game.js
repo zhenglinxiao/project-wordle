@@ -19,10 +19,10 @@ function Game() {
     setGuessList(newGuessList)
   }
 
-  return <div className="game-wrapper">
+  return <>
       <GuessList guessList={guessList}/>
       <GuessInput onGuessSubmit={onGuessSubmit}/>
-    </div>;
+    </>;
 }
 
 export default Game;
