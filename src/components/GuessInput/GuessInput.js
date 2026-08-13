@@ -1,7 +1,7 @@
 import React from 'react';
 import { GUESS_LENGTH_ALLOWED } from '../../constants';
 
-function GuessInput({ onGuessSubmit }) {
+function GuessInput({ onGuessSubmit, disabled }) {
   const [guess, setGuess] = React.useState("")
 
   return <>
@@ -20,6 +20,7 @@ function GuessInput({ onGuessSubmit }) {
           type="text"
           id="guess-input"
           value={guess}
+          disabled={disabled}
           pattern={`[A-Z]{${GUESS_LENGTH_ALLOWED}}`}
           placeholder={`Enter a ${GUESS_LENGTH_ALLOWED} letter guess`}
           onChange={(event) => {
