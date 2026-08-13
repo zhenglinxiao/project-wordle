@@ -1,12 +1,14 @@
 import React from 'react';
 
-function GuessInput({ guess, setGuess }) {
+function GuessInput({ onGuessSubmit }) {
+  const [guess, setGuess] = React.useState("")
+
   return <>
       <form 
         className="guess-input-wrapper"
         onSubmit={event => {
           event.preventDefault();
-          console.log("guess:", guess);
+          onGuessSubmit(guess)
           setGuess("")
         }}
       >
@@ -18,7 +20,7 @@ function GuessInput({ guess, setGuess }) {
           id="guess-input"
           value={guess}
           pattern="[A-Z]{5}"
-          placeholder="Enter a 5 letter guess."
+          placeholder="Enter a 5 letter guess"
           onChange={(event) => {
             if(event.target.value !== undefined && event.target.value !== null ){
               setGuess(event.target.value.toUpperCase());
